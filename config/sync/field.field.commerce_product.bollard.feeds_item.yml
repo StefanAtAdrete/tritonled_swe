@@ -1,0 +1,23 @@
+uuid: 8384443a-17ff-445d-a7a8-95303207f8c5
+langcode: sv
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.bollard
+    - field.storage.commerce_product.feeds_item
+  module:
+    - feeds
+id: commerce_product.bollard.feeds_item
+field_name: feeds_item
+entity_type: commerce_product
+bundle: bollard
+label: 'Feeds item'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:feeds_feed'
+  handler_settings: {  }
+field_type: feeds_item

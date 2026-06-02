@@ -1,0 +1,21 @@
+uuid: 19b6f2e0-9f98-46dd-aaef-53423b758fda
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.bollard
+    - field.storage.commerce_product.field_mounting_type
+  module:
+    - options
+id: commerce_product.bollard.field_mounting_type
+field_name: field_mounting_type
+entity_type: commerce_product
+bundle: bollard
+label: 'Mounting Type'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

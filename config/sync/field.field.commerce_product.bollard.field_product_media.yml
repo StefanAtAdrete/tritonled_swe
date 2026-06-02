@@ -1,0 +1,21 @@
+uuid: cc44ff92-f911-40a4-9f15-2563986f3a76
+langcode: sv
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.bollard
+    - field.storage.commerce_product.field_product_media
+id: commerce_product.bollard.field_product_media
+field_name: field_product_media
+entity_type: commerce_product
+bundle: bollard
+label: 'Product Media'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings: {  }
+field_type: entity_reference

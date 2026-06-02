@@ -1,0 +1,19 @@
+uuid: f8de40ee-0138-4fd0-9e08-6a74da6b6531
+langcode: sv
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.bollard
+    - field.storage.commerce_product.field_lumen_range
+id: commerce_product.bollard.field_lumen_range
+field_name: field_lumen_range
+entity_type: commerce_product
+bundle: bollard
+label: 'Lumen Range'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

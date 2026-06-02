@@ -1,0 +1,23 @@
+uuid: 0435b790-5e1a-445f-b4f9-3c2bec6cfde2
+langcode: sv
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.bollard_variation
+    - field.storage.commerce_product_variation.field_warranty_years
+id: commerce_product_variation.bollard_variation.field_warranty_years
+field_name: field_warranty_years
+entity_type: commerce_product_variation
+bundle: bollard_variation
+label: 'Warranty Years'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

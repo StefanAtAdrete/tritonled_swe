@@ -1,0 +1,27 @@
+uuid: e2ed77a3-af87-4c0a-8798-3de687719229
+langcode: sv
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.bollard
+    - field.storage.commerce_product.field_datasheet
+  module:
+    - file
+id: commerce_product.bollard.field_datasheet
+field_name: field_datasheet
+entity_type: commerce_product
+bundle: bollard
+label: Datasheet
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: '[date:custom:Y]-[date:custom:m]'
+  file_extensions: txt
+  max_filesize: ''
+  description_field: false
+field_type: file

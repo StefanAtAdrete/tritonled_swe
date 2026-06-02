@@ -1,0 +1,22 @@
+uuid: 8b6c115d-90f3-4c5d-a19c-316050614b79
+langcode: sv
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.bollard
+    - field.storage.commerce_product.field_features
+  module:
+    - text
+id: commerce_product.bollard.field_features
+field_name: field_features
+entity_type: commerce_product
+bundle: bollard
+label: Features
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

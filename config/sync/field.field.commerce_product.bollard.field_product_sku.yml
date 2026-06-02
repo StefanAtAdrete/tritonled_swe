@@ -1,0 +1,19 @@
+uuid: 92b0856f-160b-4b5a-89df-8936eac911d0
+langcode: sv
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.bollard
+    - field.storage.commerce_product.field_product_sku
+id: commerce_product.bollard.field_product_sku
+field_name: field_product_sku
+entity_type: commerce_product
+bundle: bollard
+label: 'Product SKU'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,23 @@
+uuid: e6774f52-ae93-45a6-a60d-a3698844bead
+langcode: sv
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.bollard_variation
+    - field.storage.commerce_product_variation.field_operating_temp_max
+id: commerce_product_variation.bollard_variation.field_operating_temp_max
+field_name: field_operating_temp_max
+entity_type: commerce_product_variation
+bundle: bollard_variation
+label: 'Operating Temp Max'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer
