@@ -1,0 +1,23 @@
+uuid: 86fca2bf-8a60-456e-956b-7b0dc1824ab9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.bp_margin
+    - paragraphs.paragraphs_type.bp_tabs
+  module:
+    - options
+_core:
+  default_config_hash: '-ZsPnyeU3wv2U2LpeoXI0MNzGkHiNGhYuV08Rv4L-bQ'
+id: paragraph.bp_tabs.bp_margin
+field_name: bp_margin
+entity_type: paragraph
+bundle: bp_tabs
+label: Margin
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

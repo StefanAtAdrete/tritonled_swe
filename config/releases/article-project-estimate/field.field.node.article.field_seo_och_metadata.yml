@@ -1,0 +1,21 @@
+uuid: 87976e4e-5ba4-4b6c-ab13-3c6566f7df58
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_seo_och_metadata
+    - node.type.article
+  module:
+    - metatag
+id: node.article.field_seo_och_metadata
+field_name: field_seo_och_metadata
+entity_type: node
+bundle: article
+label: 'SEO och metadata'
+description: 'Ange sidtitel, metabeskrivning, delningsmetadata samt Article- och FAQPage-schema för artikeln.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag

@@ -1,0 +1,21 @@
+uuid: 280eb9b0-9b81-4cc5-8ff5-d70cd6a4e19f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.bp_header
+    - paragraphs.paragraphs_type.bp_modal
+_core:
+  default_config_hash: rOtCDHiVd0_NHw-ssfpJTxzlskwcKYJxkrGZGMZrc-A
+id: paragraph.bp_modal.bp_header
+field_name: bp_header
+entity_type: paragraph
+bundle: bp_modal
+label: Header
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

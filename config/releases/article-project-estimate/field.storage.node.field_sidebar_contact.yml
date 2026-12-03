@@ -1,0 +1,19 @@
+uuid: 81541be6-c7e9-4ad0-960f-fc661b6da472
+langcode: sv
+status: true
+dependencies:
+  module:
+    - node
+    - text
+id: node.field_sidebar_contact
+field_name: field_sidebar_contact
+entity_type: node
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

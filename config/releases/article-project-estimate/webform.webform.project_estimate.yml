@@ -1,0 +1,423 @@
+uuid: 8665f55c-7bc0-4b1a-b257-1aaa49838f41
+langcode: sv
+status: open
+dependencies:
+  enforced:
+    module:
+      - webform
+_core:
+  default_config_hash: _je-MWeeJB6gfm6iECiqjcyNetfMFbn-YIInYwZ1gIk
+weight: 0
+open: null
+close: null
+uid: null
+template: false
+archive: false
+id: project_estimate
+title: 'Räkna på mitt projekt'
+description: '<p>Projektunderlag för offert, montagetid och produktförslag.</p>'
+categories: {  }
+elements: |-
+  intro:
+    '#type': webform_markup
+    '#markup': '<p>Berätta det du vet om projektet. Du behöver inte ha alla tekniska svar – vi använder underlaget för att återkomma med rätt frågor och ett första offertunderlag.</p>'
+  direct_contact:
+    '#type': webform_markup
+    '#markup': '<div class="alert alert-light border mb-4"><p class="fw-semibold mb-2">Vill du hellre prata direkt?</p><div class="d-flex flex-column flex-sm-row gap-2"><a class="btn btn-outline-primary" href="tel:+46733863025">Ring Christer – offert och projekt</a><a class="btn btn-outline-primary" href="tel:+46703314976">Ring Laurits – teknisk rådgivning</a></div></div>'
+  contact_details:
+    '#type': webform_section
+    '#title': Kontaktuppgifter
+    company:
+      '#type': textfield
+      '#title': Företag
+      '#required': true
+      '#autocomplete': organization
+    name:
+      '#type': textfield
+      '#title': Kontaktperson
+      '#required': true
+      '#autocomplete': name
+    email:
+      '#type': email
+      '#title': E-postadress
+      '#required': true
+      '#autocomplete': email
+    phone:
+      '#type': tel
+      '#title': Telefonnummer
+      '#required': true
+      '#autocomplete': tel
+  project_details:
+    '#type': webform_section
+    '#title': Projektunderlag
+    request_type:
+      '#type': radios
+      '#title': 'Vad vill du ha hjälp med?'
+      '#options':
+        budget_estimate: 'Preliminärt budgetpris'
+        installation_time: 'Uppskattning av montagetid'
+        product_suggestion: 'Produkt- och systemförslag'
+        complete_quote: 'Komplett offertunderlag'
+        unsure: 'Jag vill diskutera lösningen'
+      '#required': true
+    project_type:
+      '#type': select
+      '#title': 'Typ av lokal eller projekt'
+      '#options':
+        '': '- Välj -'
+        warehouse: 'Lager eller logistik'
+        industry: 'Industri eller produktion'
+        workshop: Verkstad
+        sports: Idrottshall
+        retail: 'Butik eller handel'
+        outdoor: Utomhusområde
+        other: Annat
+      '#required': true
+    project_location:
+      '#type': textfield
+      '#title': Projektort
+      '#required': true
+      '#description': 'Ort eller kommun räcker i detta skede.'
+    project_scope:
+      '#type': textarea
+      '#title': 'Projektets omfattning'
+      '#required': true
+      '#description': 'Ange det du känner till, exempelvis yta, ljuslinjernas längd, antal armaturer eller antal lokaler.'
+      '#rows': 4
+    ceiling_height:
+      '#type': select
+      '#title': Takhöjd
+      '#options':
+        unknown: 'Vet inte ännu'
+        under_4: 'Under 4 meter'
+        '4_6': '4–6 meter'
+        '6_10': '6–10 meter'
+        over_10: 'Över 10 meter'
+      '#required': true
+      '#default_value': unknown
+    mounting:
+      '#type': select
+      '#title': 'Önskat montagesätt'
+      '#options':
+        unknown: 'Vet inte ännu'
+        ceiling: 'Direkt i tak'
+        wire: Vajermontage
+        other: Annat
+      '#required': true
+      '#default_value': unknown
+    control:
+      '#type': select
+      '#title': Styrning
+      '#options':
+        unknown: 'Vet inte ännu'
+        on_off: Av/På
+        dali_2: DALI-2
+        b2l: B2L
+        other: 'Annan styrning'
+      '#required': true
+      '#default_value': unknown
+    desired_start:
+      '#type': date
+      '#title': 'Önskad projektstart eller leverans'
+      '#required': false
+    existing_lighting:
+      '#type': textarea
+      '#title': 'Befintlig belysning och övriga förutsättningar'
+      '#required': false
+      '#rows': 3
+    project_files:
+      '#type': managed_file
+      '#title': 'Ritning, foto eller armaturförteckning'
+      '#description': 'Frivilligt, men hjälper oss att ge ett bättre första underlag. Tillåtna format: PDF, Word, Excel och bilder. Högst 20 MB per fil.'
+      '#multiple': true
+      '#file_extensions': 'pdf doc docx xls xlsx jpg jpeg png'
+      '#max_filesize': '20'
+      '#upload_location': 'private://webform/project_estimate'
+    message:
+      '#type': textarea
+      '#title': 'Övrigt meddelande'
+      '#required': false
+      '#rows': 3
+  product_context:
+    '#type': hidden
+    '#prepopulate': true
+  source_context:
+    '#type': hidden
+    '#prepopulate': true
+  privacy_notice:
+    '#type': webform_markup
+    '#markup': '<p class="small text-muted">När du skickar formuläret använder vi uppgifterna för att hantera din förfrågan. Läs mer i vår <a href="/privacy-policy">integritetspolicy</a>.</p>'
+  actions:
+    '#type': webform_actions
+    '#submit__label': 'Skicka projektunderlag'
+css: 'container mb-5'
+javascript: ''
+settings:
+  ajax: false
+  ajax_scroll_top: form
+  ajax_progress_type: ''
+  ajax_effect: ''
+  ajax_speed: null
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  page_theme_name: tritonled_radix
+  form_title: source_entity_webform
+  form_submit_once: false
+  form_open_message: ''
+  form_close_message: ''
+  form_exception_message: ''
+  form_previous_submissions: true
+  form_confidential: false
+  form_confidential_message: ''
+  form_disable_remote_addr: false
+  form_convert_anonymous: false
+  form_prepopulate: true
+  form_prepopulate_source_entity: false
+  form_prepopulate_source_entity_required: false
+  form_prepopulate_source_entity_type: ''
+  form_unsaved: false
+  form_disable_back: false
+  form_submit_back: false
+  form_disable_autocomplete: false
+  form_novalidate: false
+  form_disable_inline_errors: false
+  form_required: true
+  form_autofocus: false
+  form_details_toggle: false
+  form_reset: false
+  form_access_denied: default
+  form_access_denied_title: ''
+  form_access_denied_message: ''
+  form_access_denied_attributes: {  }
+  form_file_limit: ''
+  form_file_limit_message: ''
+  form_attributes:
+    class:
+      - container
+      - mb-5
+  form_method: ''
+  form_action: ''
+  share: false
+  share_node: false
+  share_theme_name: ''
+  share_title: true
+  share_page_body_attributes: {  }
+  submission_label: ''
+  submission_exception_message: ''
+  submission_locked_message: ''
+  submission_log: false
+  submission_excluded_elements: {  }
+  submission_exclude_empty: false
+  submission_exclude_empty_checkbox: false
+  submission_views: {  }
+  submission_views_replace: {  }
+  submission_user_columns: {  }
+  submission_user_duplicate: false
+  submission_access_denied: default
+  submission_access_denied_title: ''
+  submission_access_denied_message: ''
+  submission_access_denied_attributes: {  }
+  previous_submission_message: ''
+  previous_submissions_message: ''
+  autofill: false
+  autofill_message: ''
+  autofill_excluded_elements: {  }
+  wizard_progress_bar: true
+  wizard_progress_pages: false
+  wizard_progress_percentage: false
+  wizard_progress_link: false
+  wizard_progress_states: false
+  wizard_start_label: ''
+  wizard_preview_link: false
+  wizard_confirmation: true
+  wizard_confirmation_label: ''
+  wizard_auto_forward: true
+  wizard_auto_forward_hide_next_button: false
+  wizard_keyboard: true
+  wizard_track: ''
+  wizard_prev_button_label: ''
+  wizard_next_button_label: ''
+  wizard_toggle: false
+  wizard_toggle_show_label: ''
+  wizard_toggle_hide_label: ''
+  wizard_page_type: container
+  wizard_page_title_tag: h2
+  preview: 0
+  preview_label: ''
+  preview_title: ''
+  preview_message: ''
+  preview_attributes: {  }
+  preview_excluded_elements: {  }
+  preview_exclude_empty: true
+  preview_exclude_empty_checkbox: false
+  draft: none
+  draft_multiple: false
+  draft_auto_save: false
+  draft_saved_message: ''
+  draft_loaded_message: ''
+  draft_pending_single_message: ''
+  draft_pending_multiple_message: ''
+  confirmation_type: url
+  confirmation_url: /tack-for-ditt-meddelande
+  confirmation_title: ''
+  confirmation_message: '<p>Ditt meddelande har skickats.</p>'
+  confirmation_attributes: {  }
+  confirmation_back: false
+  confirmation_back_label: ''
+  confirmation_back_attributes: {  }
+  confirmation_exclude_query: true
+  confirmation_exclude_token: true
+  confirmation_update: false
+  limit_total: null
+  limit_total_interval: null
+  limit_total_message: ''
+  limit_total_unique: false
+  limit_user: null
+  limit_user_interval: null
+  limit_user_message: ''
+  limit_user_unique: false
+  entity_limit_total: null
+  entity_limit_total_interval: null
+  entity_limit_user: null
+  entity_limit_user_interval: null
+  purge: none
+  purge_days: null
+  results_disabled: false
+  results_disabled_ignore: false
+  results_customize: false
+  token_view: false
+  token_update: false
+  token_delete: false
+  serial_disabled: false
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+  view_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  update_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  delete_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  purge_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  view_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  update_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  delete_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  administer:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  test:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  configuration:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+handlers:
+  email_confirmation:
+    id: email
+    handler_id: email_confirmation
+    label: 'Bekräftelse till kund'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 1
+    settings:
+      states:
+        - completed
+      to_mail: '[webform_submission:values:email:raw]'
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Vi har tagit emot ditt projektunderlag | TritonLED'
+      body: |-
+        <p>Hej [webform_submission:values:name:raw],</p>
+        <p>Tack för ditt projektunderlag. Vi går igenom uppgifterna och återkommer för att komplettera underlaget eller påbörja offertdiskussionen.</p>
+        <p><strong>Företag:</strong> [webform_submission:values:company:raw]</p>
+        <p><strong>Projektort:</strong> [webform_submission:values:project_location:raw]</p>
+        <p><strong>Vad du vill ha hjälp med:</strong> [webform_submission:values:request_type:raw]</p>
+        <p>Vänliga hälsningar<br>TritonLED Sverige</p>
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: false
+      twig: false
+      theme_name: ''
+      langcode: ''
+      parameters: {  }
+      debug: false
+  email_notification:
+    id: email
+    handler_id: email_notification
+    label: 'Projektförfrågan till TritonLED'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 2
+    settings:
+      states:
+        - completed
+      to_mail: laurits@tritonled.se
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: stefan@tritonled.se
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: 'TritonLED projektförfrågan'
+      reply_to: '[webform_submission:values:email:raw]'
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Ny projektförfrågan: [webform_submission:values:company:raw]'
+      body: '[webform_submission:values]'
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: true
+      twig: false
+      theme_name: ''
+      langcode: ''
+      parameters: {  }
+      debug: false
+variants: {  }

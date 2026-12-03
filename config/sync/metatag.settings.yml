@@ -1,6 +1,14 @@
 _core:
   default_config_hash: xF-yd0bqa4S5zWER0Kasv-BK0-xGEegxnFERohs2QTs
-entity_type_groups: {  }
+entity_type_groups:
+  node:
+    article:
+      basic: basic
+      advanced: advanced
+      open_graph: open_graph
+      twitter_cards: twitter_cards
+      schema_article: schema_article
+      schema_qa_page: schema_qa_page
 separator: ''
 tag_trim_method: beforeValue
 tag_trim_maxlength: {  }

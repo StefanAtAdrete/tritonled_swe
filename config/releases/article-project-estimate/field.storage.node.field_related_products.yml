@@ -1,0 +1,20 @@
+uuid: 96170c53-af4c-4856-beb2-f09a14467d48
+langcode: sv
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - node
+id: node.field_related_products
+field_name: field_related_products
+entity_type: node
+type: entity_reference
+settings:
+  target_type: commerce_product
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
