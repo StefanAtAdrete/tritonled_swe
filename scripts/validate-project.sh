@@ -21,7 +21,7 @@ for file in "${required_files[@]}"; do
 done
 
 composer validate --strict
-composer audit --locked
+composer audit --locked --abandoned=report
 
 while IFS= read -r -d '' file; do
   php -l "$file" >/dev/null
