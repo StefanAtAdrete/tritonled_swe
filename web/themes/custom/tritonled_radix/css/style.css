@@ -184,6 +184,19 @@ body {
   padding-right: 0 !important;
 }
 
+/* Artikelsidor: helbreddsbakgrund med innehållet kvar i .container. */
+.article-section {
+  padding-block: 3rem;
+}
+
+.article-section--text {
+  background-color: #f1f3f5;
+}
+
+.article-section--faq {
+  background-color: #e7f3ff;
+}
+
 
 /* ============================================================
    4. HERO CAROUSEL
@@ -207,6 +220,12 @@ body {
 /* ============================================================
    5. SPLIDE PRODUKTGALLERI
    ============================================================ */
+
+/* Artikelbilder med text ska visas komplett, aldrig beskäras. */
+.splide--field-hero-media.splide--main .media--bundle--image .media__element {
+  background-color: var(--bs-white);
+  object-fit: contain;
+}
 
 /* Thumbnail-navigering */
 .splide--nav {

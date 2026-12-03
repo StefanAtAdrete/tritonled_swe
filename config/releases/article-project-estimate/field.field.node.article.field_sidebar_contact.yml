@@ -1,0 +1,22 @@
+uuid: 55f736ad-20e1-4947-a32c-624e2f14f1a4
+langcode: sv
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sidebar_contact
+    - node.type.article
+  module:
+    - text
+id: node.article.field_sidebar_contact
+field_name: field_sidebar_contact
+entity_type: node
+bundle: article
+label: Kontakt
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

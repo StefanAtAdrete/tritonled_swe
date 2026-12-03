@@ -1,0 +1,23 @@
+uuid: 53e01b8f-d3a4-423f-8018-9e47e2cd9495
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.bp_padding
+    - paragraphs.paragraphs_type.bp_simple
+  module:
+    - options
+_core:
+  default_config_hash: kDLCb8bJhpk63yohJzHLHICTW6xzYK6KWWRDvgVlU-g
+id: paragraph.bp_simple.bp_padding
+field_name: bp_padding
+entity_type: paragraph
+bundle: bp_simple
+label: Padding
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

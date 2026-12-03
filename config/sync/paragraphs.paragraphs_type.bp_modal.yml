@@ -1,0 +1,12 @@
+uuid: f9d636e0-0d4d-4ef8-b46f-d5c3f2d54c26
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 0610pffT0U5MVMvnisgwU-tOg4NHD6-fc2fUcKImcjo
+id: bp_modal
+label: Modal
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

@@ -1,0 +1,21 @@
+uuid: 9143db6c-17b2-4e32-997d-6c7718838e40
+langcode: sv
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_related_products
+    - node.type.article
+id: node.article.field_related_products
+field_name: field_related_products
+entity_type: node
+bundle: article
+label: 'Produkter i artikeln'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:commerce_product'
+  handler_settings: {  }
+field_type: entity_reference
