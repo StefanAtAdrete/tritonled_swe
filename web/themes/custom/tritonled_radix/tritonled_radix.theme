@@ -16,6 +16,32 @@ function tritonled_radix_preprocess_html(&$variables) {
   _tritonled_radix_attach_gtm($variables);
   _tritonled_radix_attach_lead_event($variables);
   _tritonled_radix_noindex_confirmation_pages($variables);
+  _tritonled_radix_attach_view_content($variables);
+}
+
+/**
+ * Skickar ViewContent till Meta-pixeln på produktsidor.
+ *
+ * Händelsen skickas bara om pixeln redan körs, dvs. efter samtycke i Klaro.
+ */
+function _tritonled_radix_attach_view_content(array &$variables): void {
+  $route_match = \Drupal::routeMatch();
+  if ($route_match->getRouteName() !== 'entity.commerce_product.canonical') {
+    return;
+  }
+  $product = $route_match->getParameter('commerce_product');
+  if (!$product || !method_exists($product, 'id')) {
+    return;
+  }
+  $variation = method_exists($product, 'getDefaultVariation') ? $product->getDefaultVariation() : NULL;
+  $variables['#attached']['library'][] = 'tritonled_radix/view-content';
+  $variables['#attached']['drupalSettings']['tritonledViewContent'] = [
+    'content_ids' => [$variation ? $variation->getSku() : (string) $product->id()],
+    'content_name' => $product->label(),
+    'content_type' => 'product',
+    'content_category' => $product->bundle(),
+  ];
+  $variables['#cache']['tags'] = array_merge($variables['#cache']['tags'] ?? [], $product->getCacheTags());
 }
 
 /**

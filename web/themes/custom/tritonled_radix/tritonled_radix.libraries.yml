@@ -98,3 +98,11 @@ lead-event:
     js/lead-event.js: {}
   dependencies:
     - core/drupalSettings
+
+# ViewContent till Meta-pixeln på produktsidor (kräver samtycke)
+view-content:
+  version: VERSION
+  js:
+    js/view-content.js: {}
+  dependencies:
+    - core/drupalSettings
