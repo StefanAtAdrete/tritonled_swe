@@ -13,6 +13,38 @@ use Drupal\Core\Site\Settings;
  */
 function tritonled_radix_preprocess_html(&$variables) {
   _tritonled_radix_attach_meta_pixel($variables);
+  _tritonled_radix_attach_gtm($variables);
+}
+
+/**
+ * Lägger till Google Tag Manager, blockerad tills besökaren samtyckt i Klaro.
+ *
+ * Samma mönster som Meta-pixeln: data-name="gtm" matchar Klaro-tjänsten gtm.
+ * Container-ID kan skrivas över i settings.php med
+ * $settings['tritonled_gtm_id']; sätt '' för att stänga av (t.ex. lokalt).
+ */
+function _tritonled_radix_attach_gtm(array &$variables): void {
+  $gtm_id = (string) Settings::get('tritonled_gtm_id', 'GTM-PKLTP4TV');
+  if (!preg_match('/^GTM-[A-Z0-9]{4,12}$/', $gtm_id)) {
+    return;
+  }
+  $code = "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
+    . "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';"
+    . "j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);"
+    . "})(window,document,'script','dataLayer','" . $gtm_id . "');";
+  $variables['#attached']['html_head'][] = [
+    [
+      '#type' => 'html_tag',
+      '#tag' => 'script',
+      '#value' => $code,
+      '#attributes' => [
+        'type' => 'text/plain',
+        'data-type' => 'text/javascript',
+        'data-name' => 'gtm',
+      ],
+    ],
+    'tritonled_gtm',
+  ];
 }
 
 /**
