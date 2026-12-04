@@ -4,8 +4,8 @@
  * Article card used by the Articles View.
  */
 #}
-<article{{ attributes.addClass('article-card') }}>
-  <a class="article-card__media" href="{{ url }}" aria-label="Läs {{ node.label }}">
+<article{{ attributes.addClass('card', 'triton-family-card', 'article-card', 'h-100', 'border-0', 'shadow-sm', 'overflow-hidden') }}>
+  <div class="card-img-wrap article-card__media">
     {% if node.field_hero_media.0.entity %}
       {{ content.field_hero_media[0] }}
     {% elseif node.field_image.0.entity %}
@@ -13,9 +13,16 @@
     {% else %}
       <span class="article-card__placeholder" aria-hidden="true">TritonLED</span>
     {% endif %}
-  </a>
-  <div class="article-card__content">
-    <h2 class="article-card__title"><a href="{{ url }}">{{ label }}</a></h2>
+  </div>
+  <div class="card-body d-flex flex-column article-card__content">
+    {% if node.field_tags is not empty %}
+      <div class="article-card__tags" aria-label="Artikelns taggar">
+        {% for item in node.field_tags %}
+          <span class="badge rounded-pill text-bg-light border">{{ item.entity.label }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+    <h2 class="card-title article-card__title">{{ label }}</h2>
     <div class="article-card__intro">
       {% if node.field_intro.0.value %}
         {{ content.field_intro }}
@@ -23,6 +30,6 @@
         {{ content.body }}
       {% endif %}
     </div>
-    <a class="article-card__more" href="{{ url }}">Läs mer <span aria-hidden="true">→</span></a>
+    <a class="btn btn-outline-primary stretched-link align-self-start article-card__more" href="{{ url }}">Läs mer <span aria-hidden="true">→</span></a>
   </div>
 </article>
