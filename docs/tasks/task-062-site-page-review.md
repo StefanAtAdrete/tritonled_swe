@@ -33,12 +33,12 @@ Granska varje publik sidtyp och varje viktig publik URL på TritonLED. Varje sid
 ### Globalt och leadflöde
 
 - [x] `/` — startsida, granskad 2026-12-04; åtgärder öppna nedan
-- [ ] Global desktopmeny
+- [x] Global desktopmeny — granskad 2026-12-04
 - [ ] Global mobilmeny
-- [ ] Sidfot
-- [ ] `/max-for-elektriker`
-- [ ] `/form/project-estimate`
-- [ ] `/tack-for-ditt-meddelande`
+- [x] Sidfot — granskad 2026-12-04
+- [x] `/max-for-elektriker` — granskad 2026-12-04
+- [x] `/form/project-estimate` — granskad utan skarpt inskick 2026-12-04
+- [x] `/tack-for-ditt-meddelande` — granskad 2026-12-04
 - [ ] `/form/contact`
 
 ### Artiklar
@@ -138,6 +138,50 @@ Granska varje publik sidtyp och varje viktig publik URL på TritonLED. Varje sid
 
 - Mobil: 390 × 844 px
 - Desktop: 1280 × 720 px
+
+### Globala delar — 2026-12-04
+
+**Fungerar bra**
+
+- Desktopmenyn är tydlig och innehåller `Artiklar` på beslutad plats.
+- Sidfoten samlar företag, offertkontakt, support, faktura och sociala kanaler.
+
+**Åtgärder**
+
+- [ ] **Medel:** Byt menylänken `Om oss` från `/node/9` till ett rent alias.
+- [ ] **Medel:** Gör telefonnummer och e-postadresser i sidfoten klickbara med `tel:` och `mailto:`.
+- [ ] **Låg:** Normalisera skrivsättet för telefonnummer och ta bort dubbla mellanslag i kontaktuppgifterna.
+- [ ] **Ej testat:** Mobilmenyn granskas separat.
+
+### MAX-kampanj och projektformulär — 2026-12-04
+
+**Fungerar bra**
+
+- Kampanjsidan har en tydlig H1, relevant projektbild, konkret erbjudande och primär CTA.
+- Länken till formuläret för med sig `product_context=Triton MAX` och `source_context=meta-max-landing`.
+- Både kampanjsidan och formuläret erbjuder direktval till Christer och Laurits.
+- Formuläret samlar kontakt, behov, projekttyp, ort, omfattning, takhöjd, montage, styrning och frivilliga filer.
+- Integritetspolicyn är länkad innan inskick.
+
+**Åtgärder**
+
+- [ ] **Hög:** Lägg till en synlig H1 på formulärsidan; första synliga rubriken är nu H2 `Kontaktuppgifter`.
+- [ ] **Medel:** Byt kundcaselänkarna `/node/4`, `/node/5`, `/node/6` och `/node/10` på kampanjsidan till rena alias.
+- [ ] **Medel:** Sätt ett uttryckligt maxantal och en total storleksgräns för filuppladdningar. Hjälptexten säger nu att obegränsat antal filer kan laddas upp, med 20 MB per fil.
+- [ ] **Låg:** Ange förväntad svarstid i anslutning till formulärets skicka-knapp.
+- [ ] **Ej testat:** Inget skarpt formulär skickades under den skrivskyddade granskningen.
+
+### Tack-sida — 2026-12-04
+
+**Fungerar bra**
+
+- Bekräftar mottaget meddelande och ger relevant vägledning inför montagetidsberäkning.
+
+**Åtgärder**
+
+- [ ] **Hög:** Lägg till en synlig H1; bekräftelsetexten är vanlig text och nästa rubrik är H2.
+- [ ] **Medel:** Lägg till direktval till Christer och Laurits samt en relevant väg tillbaka till MAX/projektflödet.
+- [ ] **Verifiera separat:** Tack-sidans löfte om e-postkvitto behöver bekräftas med ett kontrollerat testinskick.
 
 ## Arbetsmetod per sida
 

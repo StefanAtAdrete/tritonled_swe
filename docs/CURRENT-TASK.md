@@ -2,8 +2,8 @@
 
 ## TASK-062 — Systematisk sidgranskning
 
-**Status**: Inventering klar; startsidan granskad 2026-12-04
-**Branch**: `codex/content-pages-documentation`
+**Status**: Inventering klar; startsida, globala desktopdelar och leadflöde granskade 2026-12-04
+**Branch**: `codex/lead-flow-review`
 **Arbetsdokument**: `docs/tasks/task-062-site-page-review.md`
 
 ### Genomfört
@@ -11,18 +11,20 @@
 - Publicerade innehålls- och kampanjsidor dokumenterade.
 - Publika svenska noder, produkter, Views, formulär och produktkategorier inventerade från produktionen.
 - Startsidan granskad anonymt på 390 × 844 px och desktop.
+- Desktopmeny, sidfot, MAX-kampanj, projektformulär och tack-sida granskade utan skarpt inskick.
 
 ### Nästa konkreta steg
 
 1. Ta ställning till startsidans öppna åtgärder: H1, meta description, SROW-text, mobil overflow och rena alias.
-2. Granska global desktopmeny, mobilmeny och sidfot.
-3. Granska leadflödet `/max-for-elektriker` → `/form/project-estimate` → tack-sida.
-4. Fortsätt därefter enligt checklistan, utan produktionsändringar före avgränsat beslut.
+2. Granska mobilmenyn.
+3. Genomför ett kontrollerat separat testinskick för att verifiera mottagare, kopia och e-postkvitto.
+4. Granska artikelöversikten och artiklarna enligt checklistan, utan produktionsändringar före avgränsat beslut.
 
 ### Ej verifierat
 
 - Faktisk överförd sidvikt, Core Web Vitals och LCP på startsidan.
 - Alla interna länkar och engelska motsvarigheter.
+- Skarpt formulärflöde, mottagare, kopia och e-postkvitto.
 
 ## Akut PHP- och Drupal-säkerhetsuppdatering
 
