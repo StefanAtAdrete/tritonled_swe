@@ -81,3 +81,14 @@ Append-only logg för arbete som faktiskt har genomförts. Planer och idéer hö
 - Verifierat: startsidan svarar, bilder laddas, CTA och meny finns, canonical är korrekt och webbkonsolen saknar fel. Dokumenterade brister: saknad H1 och meta description, cirka 12 px mobil overflow, flera `/node/...`-länkar och en intern SROW-kommentar i publik text.
 - Återstår: fortsätta TASK-062 enligt checklistan och besluta om startsidans föreslagna åtgärder.
 - Ej verifierat: faktisk överförd sidvikt, Core Web Vitals/LCP och återstående publika sidor.
+
+## 2026-12-04 – Globala desktopdelar och leadflöde granskade
+
+- Agent/modell: Codex
+- Task/PR: TASK-062, se associerad PR för `codex/lead-flow-review`
+- Commit: se associerad PR
+- Miljö: skrivskyddad produktionsgranskning
+- Utfört: desktopmeny, sidfot, MAX-kampanj, projektformulär och tack-sida granskades. Resultatet lades till i TASK-062.
+- Verifierat: kampanjens H1, CTA, produkt- och källkontext, telefonlänkar och formulärfält. Formuläret skickades inte.
+- Återstår: mobilmeny, separat kontrollerat testinskick samt fortsättning med artikelöversikt och artiklar.
+- Ej verifierat: formulärets produktionsmottagare, kopia och e-postkvitto.
