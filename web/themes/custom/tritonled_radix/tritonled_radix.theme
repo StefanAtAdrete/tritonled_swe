@@ -48,7 +48,7 @@ function _tritonled_radix_noindex_confirmation_pages(array &$variables): void {
  * $settings['tritonled_gtm_id']; sätt '' för att stänga av (t.ex. lokalt).
  */
 function _tritonled_radix_attach_gtm(array &$variables): void {
-  $gtm_id = (string) Settings::get('tritonled_gtm_id', 'GTM-PKLTP4TV');
+  $gtm_id = (string) Settings::get('tritonled_gtm_id', 'GTM-5GVS37R3');
   if (!preg_match('/^GTM-[A-Z0-9]{4,12}$/', $gtm_id)) {
     return;
   }
