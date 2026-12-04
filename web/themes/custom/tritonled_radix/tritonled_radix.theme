@@ -15,6 +15,29 @@ function tritonled_radix_preprocess_html(&$variables) {
   _tritonled_radix_attach_meta_pixel($variables);
   _tritonled_radix_attach_gtm($variables);
   _tritonled_radix_attach_lead_event($variables);
+  _tritonled_radix_noindex_confirmation_pages($variables);
+}
+
+/**
+ * Sätter noindex på bekräftelsesidor efter formulär (t.ex. tacksidan).
+ *
+ * Sidtypen page saknar Metatag-fält, så det styrs här på sökvägsalias.
+ */
+function _tritonled_radix_noindex_confirmation_pages(array &$variables): void {
+  $variables['#cache']['contexts'][] = 'url.path';
+  $current = \Drupal::service('path.current')->getPath();
+  $alias = \Drupal::service('path_alias.manager')->getAliasByPath($current);
+  if (!in_array($alias, ['/tack-for-ditt-meddelande'], TRUE)) {
+    return;
+  }
+  $variables['#attached']['html_head'][] = [
+    [
+      '#type' => 'html_tag',
+      '#tag' => 'meta',
+      '#attributes' => ['name' => 'robots', 'content' => 'noindex, follow'],
+    ],
+    'tritonled_noindex',
+  ];
 }
 
 /**
