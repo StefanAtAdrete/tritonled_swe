@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Article card used by the Articles View.
+ */
+#}
+<article{{ attributes.addClass('article-card') }}>
+  <a class="article-card__media" href="{{ url }}" aria-label="Läs {{ node.label }}">
+    {% if node.field_hero_media.0.entity %}
+      {{ content.field_hero_media[0] }}
+    {% elseif node.field_image.0.entity %}
+      {{ content.field_image[0] }}
+    {% else %}
+      <span class="article-card__placeholder" aria-hidden="true">TritonLED</span>
+    {% endif %}
+  </a>
+  <div class="article-card__content">
+    <h2 class="article-card__title"><a href="{{ url }}">{{ label }}</a></h2>
+    <div class="article-card__intro">
+      {% if node.field_intro.0.value %}
+        {{ content.field_intro }}
+      {% else %}
+        {{ content.body }}
+      {% endif %}
+    </div>
+    <a class="article-card__more" href="{{ url }}">Läs mer <span aria-hidden="true">→</span></a>
+  </div>
+</article>
