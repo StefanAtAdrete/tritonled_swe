@@ -90,3 +90,11 @@ lb-tabs-bootstrap:
     - core/jquery
     - core/once
     - tritonled_radix/global-styling
+
+# Lead-händelse efter skickat kontakt-/offertformulär (Meta + GTM, kräver samtycke)
+lead-event:
+  version: VERSION
+  js:
+    js/lead-event.js: {}
+  dependencies:
+    - core/drupalSettings

@@ -14,6 +14,7 @@ use Drupal\Core\Site\Settings;
 function tritonled_radix_preprocess_html(&$variables) {
   _tritonled_radix_attach_meta_pixel($variables);
   _tritonled_radix_attach_gtm($variables);
+  _tritonled_radix_attach_lead_event($variables);
 }
 
 /**
@@ -129,10 +130,61 @@ function tritonled_radix_preprocess_block(&$variables) {
  * Implements hook_form_alter() to make alterations to existing forms.
  */
 function tritonled_radix_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if (isset($form['#webform_id'])) {
+    _tritonled_radix_lead_form_alter($form);
+  }
   // Debug: Log all checkout form IDs
   if (strpos($form_id, 'commerce') !== FALSE || strpos($form_id, 'checkout') !== FALSE) {
     \Drupal::logger('tritonled_radix')->notice('Form ID: @form_id', ['@form_id' => $form_id]);
   }
+}
+
+/**
+ * Markerar i sessionen att ett lead-formulär skickats, så att nästa sida
+ * (bekräftelse/omdirigering) kan skicka Lead-händelsen till Meta och GTM.
+ *
+ * Anropas från tritonled_radix_form_alter().
+ */
+function _tritonled_radix_lead_form_alter(array &$form): void {
+  $webform_id = $form['#webform_id'] ?? NULL;
+  if (in_array($webform_id, _tritonled_radix_lead_webforms(), TRUE)) {
+    $form['actions']['submit']['#submit'][] = '_tritonled_radix_lead_submit';
+  }
+}
+
+/**
+ * Webbformulär som räknas som leads.
+ */
+function _tritonled_radix_lead_webforms(): array {
+  return ['contact', 'project_estimate'];
+}
+
+/**
+ * Submit-callback: sparar formulär-ID för Lead-händelsen på nästa sida.
+ */
+function _tritonled_radix_lead_submit(array &$form, FormStateInterface $form_state): void {
+  $form_object = $form_state->getFormObject();
+  $submission = method_exists($form_object, 'getEntity') ? $form_object->getEntity() : NULL;
+  if ($submission && $submission->isCompleted()) {
+    \Drupal::request()->getSession()->set('tritonled_lead_webform', $submission->getWebform()->id());
+  }
+}
+
+/**
+ * Skickar Lead en gång på sidan efter ett skickat lead-formulär.
+ *
+ * Händelsen skickas bara om fbq/dataLayer redan finns, dvs. efter samtycke
+ * i Klaro. Inget lagras eller skickas utan samtycke.
+ */
+function _tritonled_radix_attach_lead_event(array &$variables): void {
+  $session = \Drupal::request()->hasSession() ? \Drupal::request()->getSession() : NULL;
+  $webform_id = $session ? $session->remove('tritonled_lead_webform') : NULL;
+  if (!$webform_id || !in_array($webform_id, _tritonled_radix_lead_webforms(), TRUE)) {
+    return;
+  }
+  $variables['#attached']['library'][] = 'tritonled_radix/lead-event';
+  $variables['#attached']['drupalSettings']['tritonledLead'] = ['form' => $webform_id];
+  $variables['#cache']['max-age'] = 0;
 }
 
 /**
