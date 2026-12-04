@@ -70,3 +70,14 @@ Append-only logg för arbete som faktiskt har genomförts. Planer och idéer hö
 - Verifierat: ren produktionscheckout på angiven commit, underhållsläge av, PHP-FPM och nginx aktiva, databas ansluten, inga väntande databasuppdateringar, Composer-audit utan säkerhetsråd och fem centrala URL:er med HTTP 200.
 - Återstår: ingen akut säkerhetsåtgärd för den här incidenten.
 - Ej verifierat: separat intrångsanalys av historiska loggar; uppdateringen och kontrollerna visar inte i sig om tidigare exploatering skett.
+
+## 2026-12-04 – Innehållssidor dokumenterade och sidgranskning påbörjad
+
+- Agent/modell: Codex
+- Task/PR: TASK-062, se associerad PR för `codex/content-pages-documentation`
+- Commit: se associerad PR
+- Miljö: dokumentation och skrivskyddad produktionsgranskning
+- Utfört: MAX-kampanjen, projektformuläret, artikelöversikten, Card-designen, taggarna och menylänken dokumenterades. En inventering av publika svenska noder, produkter, Views, formulär och produktkategorier skapades. Startsidan granskades på mobil och desktop.
+- Verifierat: startsidan svarar, bilder laddas, CTA och meny finns, canonical är korrekt och webbkonsolen saknar fel. Dokumenterade brister: saknad H1 och meta description, cirka 12 px mobil overflow, flera `/node/...`-länkar och en intern SROW-kommentar i publik text.
+- Återstår: fortsätta TASK-062 enligt checklistan och besluta om startsidans föreslagna åtgärder.
+- Ej verifierat: faktisk överförd sidvikt, Core Web Vitals/LCP och återstående publika sidor.

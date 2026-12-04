@@ -1,5 +1,29 @@
 # CURRENT TASK
 
+## TASK-062 — Systematisk sidgranskning
+
+**Status**: Inventering klar; startsidan granskad 2026-12-04
+**Branch**: `codex/content-pages-documentation`
+**Arbetsdokument**: `docs/tasks/task-062-site-page-review.md`
+
+### Genomfört
+
+- Publicerade innehålls- och kampanjsidor dokumenterade.
+- Publika svenska noder, produkter, Views, formulär och produktkategorier inventerade från produktionen.
+- Startsidan granskad anonymt på 390 × 844 px och desktop.
+
+### Nästa konkreta steg
+
+1. Ta ställning till startsidans öppna åtgärder: H1, meta description, SROW-text, mobil overflow och rena alias.
+2. Granska global desktopmeny, mobilmeny och sidfot.
+3. Granska leadflödet `/max-for-elektriker` → `/form/project-estimate` → tack-sida.
+4. Fortsätt därefter enligt checklistan, utan produktionsändringar före avgränsat beslut.
+
+### Ej verifierat
+
+- Faktisk överförd sidvikt, Core Web Vitals och LCP på startsidan.
+- Alla interna länkar och engelska motsvarigheter.
+
 ## Akut PHP- och Drupal-säkerhetsuppdatering
 
 **Status**: Slutförd och verifierad i produktion 2026-10-22
