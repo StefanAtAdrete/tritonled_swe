@@ -1,8 +1,12 @@
 # TritonLED Documentation
 
-**Uppdaterad**: 2026-10-18
+**Uppdaterad**: 2026-12-04
 
 Komplett dokumentation för TritonLED Drupal 11 e-handelsplattform.
+
+Publicerade innehålls- och kampanjsidor: `/docs/03-solutions/content-marketing-pages.md`
+
+Aktuell systematisk sidgranskning: `/docs/tasks/task-062-site-page-review.md`
 
 ---
 

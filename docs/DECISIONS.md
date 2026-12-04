@@ -11,3 +11,5 @@ Bestående beslut som alla människor och LLM-agenter ska följa.
 | 2026-10-18 | Tredjeparts-actions låses till verifierade commit-SHA:n. | Minskar risken att en flyttad tagg ändrar CI- eller deploykod. | Gäller |
 | 2026-10-18 | Deploy stoppas om intervallet innehåller `config/sync`-ändringar. | Produktion har oförklarad config-drift; automatisk import kan skriva över korrekt driftkonfiguration. | Tillfälligt skydd |
 | 2026-10-18 | Varje handoff dokumenterar utfört, verifierat, återstående och ej verifierat. | Förhindrar att olika modeller presenterar antaganden som genomfört arbete. | Gäller |
+| 2026-12-04 | Artikelöversikten byggs i Views och artikelkort återanvänder `triton-family-card`; `field_tags` visas som badges. | Håller listning administrerbar i Drupal och ger samma visuella språk som startsidans produktfamiljer. | Gäller |
+| 2026-12-04 | Sidgranskningen genomförs systematiskt enligt TASK-062 och ändringar beslutas avgränsat efter skrivskyddad granskning. | Förhindrar att många sidtyper ändras samtidigt utan jämförbar verifiering. | Gäller |
