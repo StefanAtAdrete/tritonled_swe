@@ -21,7 +21,7 @@ DDEV; **inte driftsatt på tritonled.se än**.
 | ViewContent på produktsidor | `web/themes/custom/tritonled_radix/js/view-content.js` |
 | Bibliotek | `tritonled_radix.libraries.yml` (`lead-event`, `view-content`) |
 | Klaro-tjänst | `config/sync/klaro.klaro_app.meta_pixel.yml` |
-| Modulen aktiverad | `config/sync/core.extension.yml` |
+| Modulen aktiverad | **inte** i `config/sync` – aktiveras med `drush en` (se nedan) |
 
 Git: gren `feature/meta-capi`, byggd på GitHubs `main` (`origin/main`).
 Pixel, GTM, Klaro och lead-flödet fanns redan där (PR #23–#25); grenen lägger
@@ -76,7 +76,11 @@ Utan token skickar modulen ingenting.
 1. **Git-historik:** lokal `main` och `origin/main` har *orelaterade historiker*.
    GitHubs `main` är den som gäller. Lokal `main` bör återställas till
    `origin/main` när inget ocommittat arbete längre behövs från den.
-2. **Driftsätt** på tritonled.se, kör `drush cim` (aktiverar modulen).
+2. **Driftsätt** via GitHub Actions "Deploy production" och aktivera sedan
+   modulen med `vendor/bin/drush en tritonled_meta_capi -y`.
+   **Kör aldrig `drush cim` på live:** live-databasen har ~135 config-objekt
+   som inte finns i `config/sync` (fält, Paragraphs-typer m.m.) och de skulle
+   raderas. Deploy-skriptet stoppar dessutom om `config/sync` ändras.
 3. Lägg token + testkod i serverns `settings.local.php`.
 4. Skicka testformulär live; kontrollera att **IP-adress** finns bland nycklarna.
    Saknas den: sätt `reverse_proxy` / `reverse_proxy_addresses` i settings.php.
