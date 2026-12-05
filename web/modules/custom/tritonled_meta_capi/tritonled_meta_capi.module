@@ -1,0 +1,49 @@
+<?php
+
+/**
+ * @file
+ * Skickar Lead till Meta Conversions API när ett lead-formulär skickas in.
+ *
+ * Inställningar i settings.php:
+ *   $settings['tritonled_meta_pixel_id']       Pixel-/datauppsättnings-ID.
+ *   $settings['tritonled_meta_capi_token']     Åtkomsttoken från Events Manager.
+ *   $settings['tritonled_meta_capi_test_code'] Valfri, för "Testa händelser".
+ *
+ * Event-ID sparas i sessionen så att temat kan ge pixelns Lead samma ID
+ * (deduplicering). Inget skickas utan att besökaren godkänt meta_pixel i Klaro.
+ */
+
+use Drupal\webform\WebformSubmissionInterface;
+
+/**
+ * Webbformulär som räknas som leads.
+ */
+function tritonled_meta_capi_lead_webforms(): array {
+  return ['contact', 'project_estimate'];
+}
+
+/**
+ * Implements hook_webform_submission_insert().
+ */
+function tritonled_meta_capi_webform_submission_insert(WebformSubmissionInterface $submission): void {
+  if (!$submission->isCompleted()
+    || !in_array($submission->getWebform()->id(), tritonled_meta_capi_lead_webforms(), TRUE)) {
+    return;
+  }
+  /** @var \Drupal\tritonled_meta_capi\MetaCapiClient $client */
+  $client = \Drupal::service('tritonled_meta_capi.client');
+  if (!$client->hasConsent()) {
+    return;
+  }
+  $event_id = \Drupal::service('uuid')->generate();
+  $request = \Drupal::request();
+  if ($request->hasSession()) {
+    $request->getSession()->set('tritonled_lead_event_id', $event_id);
+  }
+  $data = $submission->getData();
+  $client->sendLead($event_id, [
+    'email' => $data['email'] ?? '',
+    'phone' => $data['phone'] ?? '',
+    'name' => $data['name'] ?? '',
+  ], $submission->getWebform()->id(), $submission->getSourceUrl()->setAbsolute()->toString());
+}

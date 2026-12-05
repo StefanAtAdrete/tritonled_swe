@@ -1,0 +1,7 @@
+services:
+  tritonled_meta_capi.client:
+    class: Drupal\tritonled_meta_capi\MetaCapiClient
+    arguments: ['@http_client', '@logger.channel.tritonled_meta_capi', '@request_stack']
+  logger.channel.tritonled_meta_capi:
+    parent: logger.channel_base
+    arguments: ['tritonled_meta_capi']
