@@ -1,0 +1,7 @@
+name: 'TritonLED Meta Conversions API'
+type: module
+description: 'Skickar Lead-händelser till Meta Conversions API från servern, efter samtycke i Klaro.'
+package: TritonLED
+core_version_requirement: ^11
+dependencies:
+  - webform:webform

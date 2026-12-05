@@ -232,7 +232,13 @@ function _tritonled_radix_attach_lead_event(array &$variables): void {
     return;
   }
   $variables['#attached']['library'][] = 'tritonled_radix/lead-event';
-  $variables['#attached']['drupalSettings']['tritonledLead'] = ['form' => $webform_id];
+  // Event-ID från tritonled_meta_capi, så att pixel och Conversions API
+  // dedupliceras. Saknas det (inget samtycke/modul av) skickas Lead utan ID.
+  $event_id = $session->remove('tritonled_lead_event_id');
+  $variables['#attached']['drupalSettings']['tritonledLead'] = [
+    'form' => $webform_id,
+    'eventId' => is_string($event_id) ? $event_id : NULL,
+  ];
   $variables['#cache']['max-age'] = 0;
 }
 

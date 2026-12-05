@@ -17,7 +17,8 @@
 
   function send() {
     if (!sentPixel && typeof window.fbq === 'function') {
-      window.fbq('track', 'Lead', {content_name: lead.form});
+      window.fbq('track', 'Lead', {content_name: lead.form},
+        lead.eventId ? {eventID: lead.eventId} : {});
       sentPixel = true;
     }
     if (!sentGtm && window.google_tag_manager) {
