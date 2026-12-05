@@ -23,8 +23,9 @@ DDEV; **inte driftsatt på tritonled.se än**.
 | Klaro-tjänst | `config/sync/klaro.klaro_app.meta_pixel.yml` |
 | Modulen aktiverad | `config/sync/core.extension.yml` |
 
-Git: gren `feature/meta-capi` (commit `f6254bbf8` + denna dokumentation),
-pushad till `origin`. Ingen PR – se "Öppet" nedan.
+Git: gren `feature/meta-capi`, byggd på GitHubs `main` (`origin/main`).
+Pixel, GTM, Klaro och lead-flödet fanns redan där (PR #23–#25); grenen lägger
+till modulen och `event_id` i temat.
 
 ## Flöde
 
@@ -72,10 +73,9 @@ Utan token skickar modulen ingenting.
 
 ## Öppet / nästa steg
 
-1. **Git-historik:** lokal `main` och `origin/main` har *orelaterade historiker*
-   (310 resp. 260 egna commits). `feature/meta-capi` bygger på lokal `main`
-   och kan därför inte bli PR mot `origin/main`. Avgör vilken `main` som gäller
-   och flytta commiten dit (t.ex. `git cherry-pick` på en gren från rätt main).
+1. **Git-historik:** lokal `main` och `origin/main` har *orelaterade historiker*.
+   GitHubs `main` är den som gäller. Lokal `main` bör återställas till
+   `origin/main` när inget ocommittat arbete längre behövs från den.
 2. **Driftsätt** på tritonled.se, kör `drush cim` (aktiverar modulen).
 3. Lägg token + testkod i serverns `settings.local.php`.
 4. Skicka testformulär live; kontrollera att **IP-adress** finns bland nycklarna.
