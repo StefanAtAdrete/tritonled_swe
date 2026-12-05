@@ -136,7 +136,6 @@ module:
   toolbar: 0
   tritonled_compat: 0
   tritonled_configurator: 0
-  tritonled_meta_capi: 0
   tritonled_quote: 0
   update: 0
   user: 0
