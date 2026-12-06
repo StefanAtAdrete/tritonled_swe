@@ -1,8 +1,10 @@
 # SOP: Sessionshantering
 
-**Version**: 2.0
-**Uppdaterad**: 2026-04-21
-**Syfte**: Säker arbetsrutin för Drupal-sessioner med tydliga guardrails
+**Version**: 3.0
+**Uppdaterad**: 2026-12-06
+**Syfte**: Säker arbetsrutin för Drupal-sessioner, oavsett vilken människa eller LLM-agent som arbetar.
+
+> Hårda regler (push, delete, deploy, secrets) står i `/AGENTS.md` och gäller före denna fil.
 
 ---
 
@@ -82,10 +84,11 @@ ddev drush config:status --state=Different
 
 ## DEL 1 — SESSIONSSTART
 
-### Claude gör:
-1. Läser `/docs/00-START-HERE.md`
-2. Läser `/docs/CURRENT-TASK.md`
-3. Presenterar: var vi är, öppna tasks, förslag på vad vi tar tag i
+### Agenten gör:
+1. Läser `/AGENTS.md`
+2. Läser `/docs/CURRENT-TASK.md` och senaste posten i `/docs/WORKLOG.md`
+3. Kontrollerar branch: ny branch från `main` per task (`<agent>/<kort-namn>`)
+4. Presenterar: var vi är, öppna tasks, förslag på vad vi tar tag i
 
 ### Gemensam bekräftelse:
 - Vilken task arbetar vi med idag?
@@ -119,7 +122,7 @@ ddev drush config:status --state=Different
 Inventering → Plan → Stefan OK → Implementation → Checkpoint → Stefan OK → Nästa steg
 ```
 
-Claude presenterar alltid **plan** och **typ av ändring** innan något görs.
+Agenten presenterar alltid **plan** och **typ av ändring** innan något görs.
 
 ---
 
@@ -131,7 +134,7 @@ Claude presenterar alltid **plan** och **typ av ändring** innan något görs.
 - ✅ Innan destructiv operation
 - ⏱️ Lång session (>1h) utan naturligt avbrott
 
-Claude säger: *"✅ [TASK-NNN] klar. Dags för checkpoint — kör vi det nu?"*
+Agenten säger: *"✅ [TASK-NNN] klar. Dags för checkpoint — kör vi det nu?"*
 
 ### Checkpoint-steg (i exakt ordning):
 
@@ -153,9 +156,9 @@ git diff config/sync/
 ```
 Ser du oväntade raderingar? → Stoppa, undersök innan commit.
 
-**4. Git commit**
+**4. Git commit** (på taskens branch, aldrig `main`)
 ```bash
-git add -A
+git add config/sync <övriga filer som hör till tasken>
 git commit -m "[TASK-NNN] Checkpoint: vad som är klart"
 ```
 
@@ -183,27 +186,23 @@ git diff --stat
 ```
 
 **4. Uppdatera dokumentation**
-- `CURRENT-TASK.md` — status, vad återstår, lärdomar
-- `00-START-HERE.md` — om nya viktiga beslut tagits
+- `CURRENT-TASK.md` — status, branch, nästa steg
+- `WORKLOG.md` — ny post (utfört, verifierat, återstår, ej verifierat)
+- `DECISIONS.md` — om ett bestående beslut tagits
 - Ev. ny fil i `/docs/03-solutions/` om nytt problem lösts
 
-**5. Commit + push**
+**5. Commit på taskens branch**
 ```bash
-git add -A
+git add <filer som hör till tasken>
 git commit -m "[TASK-NNN] Session slut: sammanfattning"
-git push origin main
 ```
+Push och PR endast efter Stefans OK (se `/AGENTS.md`).
 
 **6. Snapshot**
 
 **7. Deploy till prod (om redo)**
-```bash
-cd /home/tritonled/htdocs/tritonled.se
-git pull
-vendor/bin/drush config:status
-vendor/bin/drush cim --partial -y
-vendor/bin/drush cr
-```
+
+Endast efter merge till `main`, via den manuella GitHub Actions-workflowen. Aldrig `git pull` eller `drush cim` direkt på servern. Se `/AGENTS.md`.
 
 ---
 
@@ -213,7 +212,6 @@ vendor/bin/drush cr
 # Återställ alla raderade filer från föregående commit
 git diff HEAD~1 --diff-filter=D --name-only | xargs git checkout HEAD~1 --
 git commit -m "[TASK-NNN] Restore accidentally deleted config files from cex"
-git push
 ```
 
 ---
@@ -223,7 +221,9 @@ git push
 | Vad | Var |
 |-----|-----|
 | Pågående task, status | `CURRENT-TASK.md` |
-| Kritiska regler | `00-START-HERE.md` |
+| Kritiska regler | `/AGENTS.md` |
+| Utfört och verifierat | `WORKLOG.md` |
+| Bestående beslut | `DECISIONS.md` |
 | Lösningar/arkitektur | `/docs/03-solutions/[ämne].md` |
 | Ny SOP/workflow | `/docs/04-workflows/[ämne].md` |
 | Task-historik | `/docs/tasks/task-NNN-*.md` |
@@ -235,13 +235,12 @@ git push
 - [ ] `ddev drush config:status` — inga oväntade deltan
 - [ ] `ddev drush cex -y` kört
 - [ ] `git diff --stat` granskad — inga oväntade raderingar
-- [ ] `CURRENT-TASK.md` uppdaterad
-- [ ] Git commit + push
+- [ ] `CURRENT-TASK.md` och `WORKLOG.md` uppdaterade
+- [ ] Commit på taskens branch (push/PR efter OK)
 - [ ] Snapshot tagen (om DB-ändringar gjorts)
-- [ ] Deploy till prod (om redo)
+- [ ] Deploy via GitHub Actions efter merge (om redo)
 
 ---
 
 **Skapad**: 2026-03-29
-**Uppdaterad**: 2026-04-21 (v2.0 — inventering + guardrails tillagda)
-**Författare**: Stefan + Claude
+**Uppdaterad**: 2026-12-06 (v3.0 — verktygsneutral, branch- och deployflöde enligt AGENTS.md)

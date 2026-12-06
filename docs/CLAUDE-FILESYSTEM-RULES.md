@@ -1,3 +1,5 @@
+> **ARKIVERAD 2026-12-06.** Gällde Claude.ai-appen med två filsystem. Gäller inte agenter som arbetar direkt i repot (Codex, Claude Code m.fl.). Se `/AGENTS.md`.
+
 # KRITISK REGEL: Rätt filsystem för Drupal-projekt
 
 ## ⚠️ PROBLEM
