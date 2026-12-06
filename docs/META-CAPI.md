@@ -1,13 +1,13 @@
-# Meta-pixel och Conversions API (CAPI) – status och handoff
+# Meta-pixel och Conversions API (CAPI)
 
-Senast uppdaterad: 2026-12-05
+Senast uppdaterad: 2026-12-06
 
-## Sammanfattning
+## Status
 
-tritonled.se skickar `Lead` till Meta både från webbläsaren (pixel) och från
-servern (Conversions API), med samma `event_id` så att Meta deduplicerar.
-Allt kräver samtycke till tjänsten `meta_pixel` i Klaro. Verifierat lokalt i
-DDEV; **inte driftsatt på tritonled.se än**.
+**Live på tritonled.se sedan 2026-12-06.** Sajten skickar `Lead` till Meta både
+från webbläsaren (pixel) och från servern (Conversions API) med samma
+`event_id`, och Meta deduplicerar. Allt kräver samtycke till tjänsten
+`meta_pixel` i Klaro.
 
 ## Var koden finns
 
@@ -21,11 +21,11 @@ DDEV; **inte driftsatt på tritonled.se än**.
 | ViewContent på produktsidor | `web/themes/custom/tritonled_radix/js/view-content.js` |
 | Bibliotek | `tritonled_radix.libraries.yml` (`lead-event`, `view-content`) |
 | Klaro-tjänst | `config/sync/klaro.klaro_app.meta_pixel.yml` |
-| Modulen aktiverad | **inte** i `config/sync` – aktiveras med `drush en` (se nedan) |
+| Modulen aktiverad | **inte** i `config/sync` – aktiverad med `drush en` |
 
-Git: gren `feature/meta-capi`, byggd på GitHubs `main` (`origin/main`).
-Pixel, GTM, Klaro och lead-flödet fanns redan där (PR #23–#25); grenen lägger
-till modulen och `event_id` i temat.
+Historik: pixel, GTM, Klaro och lead-flödet kom i PR #18–#25. CAPI-modulen och
+`event_id` kom i PR #26; PR #27 tog bort modulen ur `core.extension.yml` så att
+deploy-skriptet släppte igenom driftsättningen.
 
 ## Flöde
 
@@ -40,51 +40,71 @@ till modulen och `event_id` i temat.
 
 Skickad kundinformation: e-post, telefon (normaliseras till `46…`), förnamn,
 efternamn (SHA-256), IP, user agent, `_fbp`, `_fbc`. `content_name` = formulär-ID.
+`contact` har inget telefonfält; `project_estimate` har det.
 Fel loggas i kanalen `tritonled_meta_capi` utan token; formuläret påverkas aldrig
 (timeout 4 s).
 
-## Inställningar (`web/sites/default/settings.local.php`, ej i git)
+## Inställningar (ej i git)
+
+| Miljö | Fil |
+|---|---|
+| Lokalt (DDEV) | `web/sites/default/settings.local.php` |
+| Live | `web/sites/default/settings.php` (det finns ingen `settings.local.php` på servern; filen ignoreras av git) |
 
 ```php
 $settings['tritonled_meta_pixel_id'] = '718029773447681';   // TritonLed Sverige webb
 $settings['tritonled_meta_capi_token'] = '…';                // Events Manager > Inställningar
-$settings['tritonled_meta_capi_test_code'] = 'TEST57806';    // ta bort i live
+// Endast vid test – ta bort efteråt, annars hamnar leads bara i testvyn:
+// $settings['tritonled_meta_capi_test_code'] = 'TEST…';
 // valfri: $settings['tritonled_meta_capi_api_version'] = 'v23.0';
 ```
 
-Utan token skickar modulen ingenting.
+Utan token skickar modulen ingenting. Samma token gäller lokalt och live.
+
+## Drift på servern
+
+- Driftsättning: GitHub Actions "Deploy production" (manuell, från `main`).
+  Skriptet tar backup, kör `git merge --ff-only`, `composer install`,
+  `updatedb` och `cache:rebuild` – **inte** `drush cim`. Det stoppar om
+  `config/sync` ändrats sedan förra driftsättningen.
+- **Kör aldrig `drush cim` på live.** Live-databasen har ~135 config-objekt som
+  inte finns i `config/sync` (fält, Paragraphs-typer m.m.) och de skulle raderas.
+  Aktivera moduler med `drush en`.
+- Kör drush som sajtens användare:
+  `sudo -u tritonled bash -c 'cd /home/tritonled/htdocs/tritonled.se && vendor/bin/drush cr'`
 
 ## Meta-sidan
 
 - Business: Tritonled Sverige (1169016250475306)
 - Datauppsättning som sajten använder: **TritonLed Sverige webb, 718029773447681**
-- Obs: CAPI-guiden som först öppnades gällde *Aqtiled* (1211936626100332) –
-  den har inget med tritonled.se att göra.
+- *Aqtiled* (1211936626100332) är en annan datauppsättning och har inget med
+  tritonled.se att göra.
+- "Testa händelser" visar serverhändelser med testkod. Det finns inget fält för
+  att öppna sajten i testläge i nuvarande gränssnitt; webbläsarhändelser syns
+  ändå när testkoden är aktiv.
 
-## Verifierat 2026-12-05 (lokalt, DDEV)
+## Verifierat
 
-- Testanrop direkt mot API:t: `events_received: 1`.
-- Riktigt formulär (`project_estimate`, sid 9): `Lead` från servern mottagen,
-  händelse-ID `adfde97a-…`, nycklar: e-post, fbp, förnamn, efternamn, telefon,
-  user agent.
-- IP saknades – väntat lokalt (Docker-adress).
-- Pixelns `Lead` och dedupliceringen är **inte** verifierade i "Testa händelser"
-  (kräver att sajten öppnas via testverktygets "Öppna webbplats").
+**2026-12-05, lokalt (DDEV):** `Lead` från servern mottagen. IP saknades –
+väntat lokalt (Docker-adress).
 
-## Öppet / nästa steg
+**2026-12-06, live:** formulär `project_estimate` (inskick 9829):
 
-1. **Git-historik:** lokal `main` och `origin/main` har *orelaterade historiker*.
-   GitHubs `main` är den som gäller. Lokal `main` bör återställas till
-   `origin/main` när inget ocommittat arbete längre behövs från den.
-2. **Driftsätt** via GitHub Actions "Deploy production" och aktivera sedan
-   modulen med `vendor/bin/drush en tritonled_meta_capi -y`.
-   **Kör aldrig `drush cim` på live:** live-databasen har ~135 config-objekt
-   som inte finns i `config/sync` (fält, Paragraphs-typer m.m.) och de skulle
-   raderas. Deploy-skriptet stoppar dessutom om `config/sync` ändras.
-3. Lägg token + testkod i serverns `settings.local.php`.
-4. Skicka testformulär live; kontrollera att **IP-adress** finns bland nycklarna.
-   Saknas den: sätt `reverse_proxy` / `reverse_proxy_addresses` i settings.php.
-5. Verifiera deduplicering via "Testa webbläsarhändelser".
-6. Ta bort `tritonled_meta_capi_test_code` lokalt och på servern.
-7. Samma ändringar finns ocommittade i huvudmappen på grenen
-   `codex/booking-bridge-integration` – rensa där när grenen är sammanslagen.
+| Källa | Händelse-ID | Status |
+|---|---|---|
+| Server | `912709b0-…` | Avduplicerad |
+| Webbläsare | `912709b0-…` | Behandlad |
+
+Nycklar från servern: e-post, webbläsar-id (`fbp`), förnamn, efternamn,
+telefon, IP-adress, user agent. IP följer med på live – ingen
+`reverse_proxy`-inställning behövs. Testkoden togs bort samma dag.
+
+## Öppet
+
+1. `event_source_url` blir `https://tritonled.se/` i stället för formulärsidan
+   (`getSourceUrl()` på submission). Påverkar inte matchning.
+2. Exportera config som bara finns på live till git, så att en framtida
+   `cim` inte raderar den.
+3. Läs varningen under fliken Diagnostik i Events Manager.
+4. Följ "Händelsematchningskvalitet" och "Dedupliceringsfrekvens" under
+   Översikt när det finns data.
