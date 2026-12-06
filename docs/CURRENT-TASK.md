@@ -26,11 +26,14 @@ Ej verifierat i TASK-062: sidvikt/Core Web Vitals/LCP, alla interna länkar och 
 |---|---|---|---|
 | TASK-057 wall_light ([fil](tasks/task-057-wall-light.md)) | – | IMPLEMENT | CSV-datainmatning, testimport, view-sida (delas med bollard). |
 | TASK-058 bollard ([fil](tasks/task-058-bollard.md)) | `codex/booking-bridge-integration` ⚠️ | Oklar | Commit `1d890b5ee` finns på en branch utan gemensam historik med `main`. Behöver flyttas till en ny branch från `main` innan arbetet fortsätter. |
-| TASK-061 Booking Bridge-integration | `codex/booking-bridge-integration` ⚠️ | Väntar på beslut | Stefan avgör om Booking Bridge hör till detta repo. Branchen saknar gemensam historik med `main`. |
 | TASK-044 Kundkonton + företagsprofil (master TASK-043) | – | DEFINE | 5 obesvarade frågor i task-filen. |
 | TASK-059 linear_led / Batten DB218 (master TASK-056) | – | Ej påbörjad | – |
 | TASK-060 Övriga UpShine (master TASK-056) | – | Ej påbörjad | – |
 | Tjänstevallgrav/masterlistor ([strategi](strategy/tritonled-service-moat.md)) | – | Väntar på beslut | Välj kundsegment för manuell pilot, fem verkliga förfrågningar, vem som godkänner teknisk data/prisbok. |
+
+## Inte TritonLED
+
+- TASK-061 Booking Bridge: tidigare test för Bryngels.se av bokningsbara tider via Microsoft Outlook. Ersatt av Hubhus. Ingen fortsättning här. Modulen och branchen `codex/booking-bridge-integration` tas inte bort utan Stefans OK.
 
 ## Teknisk skuld (prioriterad)
 
