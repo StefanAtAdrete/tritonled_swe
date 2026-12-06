@@ -1,0 +1,13 @@
+uuid: 4332062b-903e-4475-b18a-20863d7768f7
+langcode: sv
+status: true
+dependencies: {  }
+id: bollard
+label: Väggarmatur
+traits: {  }
+locked: false
+description: ''
+variationTypes:
+  - bollard_variation
+multipleVariations: true
+injectVariationFields: true

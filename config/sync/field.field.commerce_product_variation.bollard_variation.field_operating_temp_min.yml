@@ -1,0 +1,23 @@
+uuid: 869cb273-75b0-4842-b58e-675239adafc2
+langcode: sv
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.bollard_variation
+    - field.storage.commerce_product_variation.field_operating_temp_min
+id: commerce_product_variation.bollard_variation.field_operating_temp_min
+field_name: field_operating_temp_min
+entity_type: commerce_product_variation
+bundle: bollard_variation
+label: 'Operating Temp Min'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -1,0 +1,10 @@
+uuid: be5eeef9-a354-4d56-9a5e-8d7bb036a438
+langcode: sv
+status: true
+dependencies: {  }
+id: bollard_variation
+label: 'Väggarmatur Variation'
+traits: {  }
+locked: false
+orderItemType: quote
+generateTitle: true

@@ -1,0 +1,21 @@
+uuid: 9ffa3b8f-290d-488e-9eaa-ec48e77bb624
+langcode: sv
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.bollard_variation
+    - field.storage.commerce_product_variation.field_ce_marking
+id: commerce_product_variation.bollard_variation.field_ce_marking
+field_name: field_ce_marking
+entity_type: commerce_product_variation
+bundle: bollard_variation
+label: 'CE Marking'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: På
+  off_label: Av
+field_type: boolean

@@ -1,0 +1,23 @@
+uuid: e0748ef0-919a-41ab-ad57-ae6d9fcf6fe6
+langcode: sv
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.bollard_variation
+    - field.storage.commerce_product_variation.field_dimension_width
+id: commerce_product_variation.bollard_variation.field_dimension_width
+field_name: field_dimension_width
+entity_type: commerce_product_variation
+bundle: bollard_variation
+label: Width
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer
