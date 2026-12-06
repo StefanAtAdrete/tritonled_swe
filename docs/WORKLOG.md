@@ -92,3 +92,14 @@ Append-only logg för arbete som faktiskt har genomförts. Planer och idéer hö
 - Verifierat: kampanjens H1, CTA, produkt- och källkontext, telefonlänkar och formulärfält. Formuläret skickades inte.
 - Återstår: mobilmeny, separat kontrollerat testinskick samt fortsättning med artikelöversikt och artiklar.
 - Ej verifierat: formulärets produktionsmottagare, kopia och e-postkvitto.
+
+## 2026-12-06 – Agentdokumentation verktygsneutral
+
+- Agent/modell: Claude Code (Opus 5.5)
+- Task/PR: ingen task, branch `docs/agents-md`
+- Commit: se branchen
+- Miljö: lokal (endast dokumentation)
+- Utfört: `AGENTS.md` utökad med projektfakta, config:status-tolkning, branchkonvention, Drupal-ordning, hårda regler (push, delete, config, secrets) och handoff. `CLAUDE.md` och `GEMINI.md` reducerade till pekare. `CURRENT-TASK.md` omgjord till tavla. `00-START-HERE.md` ersatt med pekare. `session-sop.md` v3.0 utan push till main och utan `cim` på prod. `CLAUDE-FILESYSTEM-RULES.md` markerad arkiverad.
+- Verifierat: `bash scripts/validate-project.sh` passerade.
+- Återstår: flytta TASK-058-arbetet från `codex/booking-bridge-integration` (saknar gemensam historik med `main`); avgöra vad som ska hända med Booking Bridge-modulen (avslutat Bryngels-test); städa roten och gamla brancher.
+- Ej verifierat: att Codex läser `AGENTS.md` som förväntat i praktiken.

@@ -1,6 +1,6 @@
 # TritonLED Documentation
 
-**Uppdaterad**: 2026-12-04
+**Uppdaterad**: 2026-12-06
 
 Komplett dokumentation för TritonLED Drupal 11 e-handelsplattform.
 
@@ -40,7 +40,7 @@ Aktuell systematisk sidgranskning: `/docs/tasks/task-062-site-page-review.md`
 ```
 /docs/
 ├── README.md                           ← Du är här
-├── 00-START-HERE.md                    ← Äldre detaljerad sessionsguide
+├── 00-START-HERE.md                    ← Pekar till /AGENTS.md
 ├── CURRENT-TASK.md                     ← Aktuellt läge och nästa steg
 ├── WORKLOG.md                          ← Append-only verifierad historik
 ├── DECISIONS.md                        ← Bestående projektbeslut
@@ -265,7 +265,7 @@ Quote-system?
 
 ## 🤝 Contribuera
 
-**Stefan eller Claude kan uppdatera:**
+**Stefan eller valfri agent kan uppdatera:**
 
 1. **Korrigera fel**: Gör PR eller direkt commit
 2. **Lägg till exempel**: Fler code examples alltid bra
@@ -304,4 +304,4 @@ Quote-system?
 **Skapad**: 2025-01-10  
 **Uppdaterad**: 2025-01-11 (Display Suite ersatt med Layout Builder)  
 **Nästa review**: 2025-02-10  
-**Maintainers**: Stefan Carlsson + Claude
+**Maintainers**: Stefan Carlsson
